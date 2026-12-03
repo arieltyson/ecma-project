@@ -10,7 +10,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    max-inline-size: var(--size-content);
+    max-inline-size: var(--size-content-wide);
     margin-inline: auto;
     padding: var(--space-6) var(--space-4) var(--space-10);
   }

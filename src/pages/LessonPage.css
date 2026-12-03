@@ -1,20 +1,69 @@
 @layer components {
-  .lesson {
+  .page.lesson {
     display: grid;
     gap: var(--space-12);
+    max-inline-size: var(--size-content-wide);
   }
 
   .lesson-main {
     min-inline-size: 0;
   }
 
-  /* Beside the contents list the lesson takes every remaining column of
-     the page, so no empty band opens up between the two. */
+  /* On a laptop the paths sidebar sits on the left and the lesson takes
+     every remaining column, and on a wide screen the contents list joins
+     on the right. Collapsing the sidebar leaves only its button. */
   @media (width >= 64rem) {
     .lesson {
-      grid-template-columns: minmax(0, 1fr) var(--size-sidebar);
+      grid-template-columns: var(--size-path-nav) minmax(0, 1fr);
       gap: var(--space-10);
     }
+
+    .lesson[data-sidebar="collapsed"] {
+      grid-template-columns: var(--size-hit-target) minmax(0, 1fr);
+    }
+  }
+
+  @media (width >= 80rem) {
+    .lesson {
+      grid-template-columns:
+        var(--size-path-nav) minmax(0, 1fr)
+        var(--size-sidebar);
+    }
+
+    .lesson[data-sidebar="collapsed"] {
+      grid-template-columns:
+        var(--size-hit-target) minmax(0, 1fr)
+        var(--size-sidebar);
+    }
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-footnote-size);
+  }
+
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--label-secondary);
+  }
+
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--size-hit-target);
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .overview {
@@ -128,7 +177,7 @@
     display: none;
   }
 
-  @media (width >= 64rem) {
+  @media (width >= 80rem) {
     .toc {
       display: block;
       position: sticky;

@@ -19,6 +19,8 @@ const PATHS = {
   external:
     "M10 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V14M13 5h6v6m0-6-8.5 8.5",
   copy: "M8.5 8.5h10v10h-10zM15.5 8.5v-3h-10v10h3",
+  sidebar:
+    "M5.5 5h13A1.5 1.5 0 0 1 20 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-11A1.5 1.5 0 0 1 5.5 5ZM9.5 5v14",
 } as const;
 
 export type IconName = keyof typeof PATHS;

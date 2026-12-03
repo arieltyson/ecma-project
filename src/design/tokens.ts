@@ -130,6 +130,10 @@ export const size = {
   measure: "42rem",
   "hero-measure": "14em",
   content: "62rem",
+  // Lessons, with the paths sidebar on the left and the contents list on
+  // the right. The header and footer line up with it.
+  "content-wide": "80rem",
+  "path-nav": "15rem",
   dialog: "36rem",
   sidebar: "11rem",
   "blur-material": "20px",
@@ -182,6 +186,8 @@ export const shadow = {
 
 /** Viewport widths for @media queries, which cannot read variables. */
 export const breakpoints = {
+  // Room for the paths sidebar, the lesson and the contents list together.
+  widest: "80rem",
   wide: "64rem",
   medium: "48rem",
 } as const;

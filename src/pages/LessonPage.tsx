@@ -1,22 +1,16 @@
-import { findCourse, neighbours } from "../content/catalog.ts";
+import { findCourse, neighbours, pathOf } from "../content/catalog.ts";
 import { useLessonBody } from "../content/lessons.ts";
 import type { LessonMeta } from "../content/schema.ts";
 import { Article } from "../components/Article.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { InlineCode } from "../components/InlineCode.tsx";
 import { Quiz } from "../components/Quiz.tsx";
+import { lessonRoute, PathNav, pathLabel } from "../components/PathNav.tsx";
 import { Link } from "../router/router.tsx";
+import { useSidebarCollapsed } from "../state/layout.ts";
 import { setCompleted, useCompleted } from "../state/progress.ts";
 import { formatMinutes } from "./format.ts";
 import "./LessonPage.css";
-
-function lessonRoute(lesson: LessonMeta) {
-  return {
-    name: "lesson",
-    courseId: lesson.courseId,
-    slug: lesson.slug,
-  } as const;
-}
 
 export function LessonPage({ lesson }: { readonly lesson: LessonMeta }) {
   const body = useLessonBody(lesson.id);
@@ -25,19 +19,33 @@ export function LessonPage({ lesson }: { readonly lesson: LessonMeta }) {
   const { previous, next } = neighbours(lesson);
   const position = (course?.lessons.indexOf(lesson) ?? 0) + 1;
   const isProject = lesson.kind === "project";
+  const path = course ? pathOf(course) : undefined;
+  const collapsed = useSidebarCollapsed();
 
   return (
-    <div className="page lesson">
+    <div
+      className="page lesson"
+      data-sidebar={collapsed ? "collapsed" : "open"}
+    >
+      {path ? <PathNav lesson={lesson} path={path} /> : null}
       <div className="lesson-main">
         <header className="page-header">
-          {course ? (
-            <Link
-              to={{ name: "course", courseId: course.id }}
-              className="back-link"
-            >
-              <Icon name="chevron-left" size="sm" />
-              {course.title}
-            </Link>
+          {course && path ? (
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <ol>
+                <li>
+                  <Link to={{ name: "path", pathId: path.id }}>
+                    {pathLabel(path)} · {path.title}
+                  </Link>
+                </li>
+                <li>
+                  <Icon name="chevron-right" size="sm" />
+                  <Link to={{ name: "course", courseId: course.id }}>
+                    {course.title}
+                  </Link>
+                </li>
+              </ol>
+            </nav>
           ) : null}
           <p className="eyebrow">
             <span>

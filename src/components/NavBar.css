@@ -14,7 +14,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    max-inline-size: var(--size-content);
+    max-inline-size: var(--size-content-wide);
     min-block-size: var(--size-nav-height);
     margin-inline: auto;
     padding-inline: var(--space-4);

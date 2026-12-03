@@ -23,6 +23,28 @@ function accessibleName(element: Element): string {
   ).trim();
 }
 
+describe.runIf(pages.length > 0)("lesson navigation", () => {
+  it("shows every lesson inside its path, with itself marked current", () => {
+    const lessons = pages.filter((file) => file.startsWith("lessons/"));
+    expect(lessons.length).toBeGreaterThan(0);
+    for (const file of lessons) {
+      const html = readFileSync(join(dist, file), "utf8");
+      const { document } = new JSDOM(html).window;
+      const nav = document.querySelector('nav[aria-label="Paths and lessons"]');
+      const current = nav?.querySelector('[aria-current="page"]')?.textContent;
+      const title = document.querySelector("h1")?.textContent;
+      const trail = document.querySelector(
+        'nav[aria-label="Breadcrumb"]',
+      )?.textContent;
+      expect({ file, current, trail: /^Path \d/.test(trail ?? "") }).toEqual({
+        file,
+        current: title,
+        trail: true,
+      });
+    }
+  });
+});
+
 describe.runIf(pages.length > 0)("prerendered pages", () => {
   it("include every route", () => {
     expect(pages.length).toBeGreaterThan(100);
