@@ -131,7 +131,7 @@ export const size = {
   "hero-measure": "14em",
   content: "62rem",
   dialog: "36rem",
-  sidebar: "14rem",
+  sidebar: "11rem",
   "blur-material": "20px",
 } as const;
 

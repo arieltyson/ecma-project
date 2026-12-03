@@ -6,13 +6,14 @@
 
   .lesson-main {
     min-inline-size: 0;
-    max-inline-size: var(--size-measure);
   }
 
+  /* Beside the contents list the lesson takes every remaining column of
+     the page, so no empty band opens up between the two. */
   @media (width >= 64rem) {
     .lesson {
-      grid-template-columns: minmax(0, var(--size-measure)) var(--size-sidebar);
-      justify-content: space-between;
+      grid-template-columns: minmax(0, 1fr) var(--size-sidebar);
+      gap: var(--space-10);
     }
   }
 
@@ -133,7 +134,7 @@
       position: sticky;
       inset-block-start: calc(var(--size-nav-height) + var(--space-8));
       align-self: start;
-      font-size: var(--text-footnote-size);
+      font-size: var(--text-caption-size);
     }
   }
 
