@@ -32,16 +32,11 @@
   }
 
   .nav-mark {
-    display: grid;
-    place-items: center;
     inline-size: var(--size-ring-sm);
     block-size: var(--size-ring-sm);
-    border-radius: var(--radius-sm);
-    background: var(--label);
-    color: var(--bg);
-    font-size: var(--text-caption-size);
-    font-weight: var(--text-title1-weight);
-    letter-spacing: var(--text-caption-tracking);
+    /* A soft blue glow under a small drop shadow, so the 3D mark lifts
+       off the bar in both light and dark appearances. */
+    filter: var(--shadow-logo-glow);
   }
 
   .nav-actions {

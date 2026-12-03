@@ -7,9 +7,13 @@ export function NavBar({ onSearch }: { readonly onSearch: () => void }) {
     <header className="nav-bar">
       <nav className="nav-bar-inner" aria-label="Primary">
         <Link to={{ name: "home" }} className="nav-brand">
-          <span className="nav-mark" aria-hidden="true">
-            ES
-          </span>
+          <img
+            className="nav-mark"
+            src="/logo.png"
+            alt=""
+            width="28"
+            height="28"
+          />
           <span>The ECMA Project</span>
         </Link>
         <div className="nav-actions">

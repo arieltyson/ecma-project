@@ -182,6 +182,10 @@ export const motion = {
 export const shadow = {
   raised: "0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.06)",
   dialog: "0 8px 40px rgb(0 0 0 / 0.24)",
+  // A filter, not a box-shadow: a soft blue glow under a small drop
+  // shadow, so the 3D logo lifts off the navigation bar.
+  "logo-glow":
+    "drop-shadow(0 0 0.3rem rgb(64 150 255 / 0.55)) drop-shadow(0 0.1rem 0.1rem rgb(8 30 80 / 0.35))",
 } as const;
 
 /** Viewport widths for @media queries, which cannot read variables. */
