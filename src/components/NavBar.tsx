@@ -9,7 +9,7 @@ export function NavBar({ onSearch }: { readonly onSearch: () => void }) {
         <Link to={{ name: "home" }} className="nav-brand">
           <img
             className="nav-mark"
-            src="/logo.png"
+            src={`${import.meta.env.BASE_URL}logo.png`}
             alt=""
             width="28"
             height="28"
